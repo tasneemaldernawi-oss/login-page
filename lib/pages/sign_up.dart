@@ -9,13 +9,17 @@ class Signup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Color.fromARGB(255, 255, 244, 244),
       appBar: AppBar(
+        backgroundColor: Color.fromARGB(255, 255, 244, 244),
          
       ),
       body: SafeArea(
         child: SingleChildScrollView(
+          
           child: Padding(
-            padding: const EdgeInsets.all(16.0),
+            
+            padding: const EdgeInsets.all(25.0),
             child: Container(
               decoration: BoxDecoration(
                 color: Color.fromARGB(255, 252, 247, 240),
@@ -57,7 +61,7 @@ class Signup extends StatelessWidget {
                   const SizedBox(height: 32),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                    child: const Apptextfield(label: 'Name', icon: Icons.person),
+                    child: const Apptextfield(label: 'Full Name', icon: Icons.person),
                   ),
                   const SizedBox(height: 16),
                   Padding(
@@ -81,7 +85,7 @@ class Signup extends StatelessWidget {
                     child: Container(
                       width: double.infinity,
                       child: AppButton(
-                        text: 'Sign Up',
+                        text: 'Create Account',
                         onPressed: () {
                           //
                         },
@@ -90,9 +94,8 @@ class Signup extends StatelessWidget {
                     ),
                   ),
                   
-
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       const Text('Already have an account?'),
                       //back to the login page

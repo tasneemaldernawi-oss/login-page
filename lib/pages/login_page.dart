@@ -10,13 +10,15 @@ class Login extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Color.fromARGB(255, 255, 244, 244),
+      
       
       body: SafeArea(
         
         child: SingleChildScrollView(
         
           child: Padding(
-            padding: const EdgeInsets.all(20.0),
+            padding: const EdgeInsets.all(25.0),
             child: Container(
               width: double.infinity,
               decoration: BoxDecoration(
@@ -61,7 +63,7 @@ class Login extends StatelessWidget {
                   const SizedBox(height: 32),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                    child: const Apptextfield(label: 'Name', icon: Icons.person),
+                    child: const Apptextfield(label: 'Email', icon: Icons.email),
                   ),
                   const SizedBox(height: 10),
                   Padding(
