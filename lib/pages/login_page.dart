@@ -19,8 +19,6 @@ class Login extends StatelessWidget {
             padding: const EdgeInsets.all(20.0),
             child: Container(
               width: double.infinity,
-              
-
               decoration: BoxDecoration(
                 color: Color.fromARGB(255, 252, 247, 240),
                 borderRadius: BorderRadius.circular(20),
@@ -50,7 +48,7 @@ class Login extends StatelessWidget {
                   ),
                   const SizedBox(height: 24),
                   const Text(
-                    'Welcome Back!',
+                    'Welcome Back',
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                   ),
@@ -73,6 +71,24 @@ class Login extends StatelessWidget {
                   const SizedBox(height: 24),
                   
                   Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                      style: TextButton.styleFrom(
+                        alignment: Alignment.centerRight,
+                        foregroundColor: const Color.fromARGB(255, 123, 127, 52),
+                        textStyle: TextStyle(fontWeight: FontWeight.normal) 
+                      ),
+                      child: Text('Forgot Password?'),
+                      onPressed: (){
+                        // Handle forgot password logic here
+                      },
+                    ),
+                  ),
+                  ),
+                  const SizedBox(height: 16),
+                  Padding(
                     //to prevent the button from touching the edges of the container
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
                     child: Container(
@@ -89,13 +105,13 @@ class Login extends StatelessWidget {
                   ),
           
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       const Text("Don't have an account?"),
                       TextButton( 
                         style: TextButton.styleFrom(
-                          foregroundColor: const Color.fromARGB(255, 179, 182, 129),
-                          textStyle: TextStyle(fontWeight: FontWeight.bold) 
+                          foregroundColor: const Color.fromARGB(255, 123, 127, 52),
+                          textStyle: TextStyle(fontWeight: FontWeight.normal) 
                         ),
                         child: Text('Sign up'),
                       
