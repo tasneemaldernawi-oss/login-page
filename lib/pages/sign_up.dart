@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:statless/widgets/app_text_field.dart';
 import 'package:statless/widgets/app_button.dart';
-
+import 'package:statless/theme/app_theme.dart';
 
 class Signup extends StatelessWidget {
   const Signup({super.key});
@@ -9,9 +9,9 @@ class Signup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 255, 244, 244),
+      backgroundColor: AppTheme.background,
       appBar: AppBar(
-        backgroundColor: Color.fromARGB(255, 255, 244, 244),
+        backgroundColor: AppTheme.background,
          
       ),
       body: SafeArea(
@@ -22,10 +22,10 @@ class Signup extends StatelessWidget {
             padding: const EdgeInsets.all(25.0),
             child: Container(
               decoration: BoxDecoration(
-                color: Color.fromARGB(255, 252, 247, 240),
+                color: AppTheme.background,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: Color.fromARGB(255, 239, 240, 233),
+                  color: AppTheme.background,
                   width: 1,
                 ),
                 boxShadow: [

@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:statless/pages/login_page.dart';
 import 'package:statless/pages/onboarding_page.dart';
 import 'package:statless/pages/splash_page.dart';
+import 'package:statless/theme/app_theme.dart';
 
 
 void main() {
   runApp(MaterialApp(
+    theme: buildTheme(Brightness.light),
     initialRoute: '/',
     routes: {
       '/': (context) => const SplashPage(),

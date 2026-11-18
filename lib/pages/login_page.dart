@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:statless/pages/sign_up.dart';
 import 'package:statless/widgets/app_text_field.dart';
 import 'package:statless/widgets/app_button.dart';
+import 'package:statless/theme/app_theme.dart';
 
 
 class Login extends StatelessWidget {
@@ -10,7 +11,7 @@ class Login extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 255, 244, 244),
+      backgroundColor: AppTheme.background,
       
       
       body: SafeArea(
@@ -22,10 +23,10 @@ class Login extends StatelessWidget {
             child: Container(
               width: double.infinity,
               decoration: BoxDecoration(
-                color: Color.fromARGB(255, 252, 247, 240),
+                color: AppTheme.background,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: Color.fromARGB(255, 239, 240, 233),
+                  color: AppTheme.background,
                   width: 1,
                 ),
                 boxShadow: [

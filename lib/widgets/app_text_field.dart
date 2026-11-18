@@ -18,10 +18,6 @@ class Apptextfield extends StatelessWidget {
     return TextField(
       obscureText: isPassword,
       decoration: InputDecoration(
-      
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(20)
-        ),
         labelText: label,
         prefixIcon: Icon(icon),
       ),
