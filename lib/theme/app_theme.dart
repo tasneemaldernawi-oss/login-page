@@ -10,7 +10,7 @@ class AppTheme {
     static const textSecondary = Color(0xFF6F6A60);
     static const button = Color(0xFF7D7C55);
     static const card = Color(0xFFFFFFFF);
-    static const border = Color(0xFFEDE4D5);
+    static const border =  Color.fromARGB(255, 225, 213, 193);
 
 }
 
@@ -20,10 +20,23 @@ ThemeData buildTheme(Brightness brightness){
 
   return ThemeData(
     colorScheme: colorScheme,
+    scaffoldBackgroundColor: AppTheme.background,
     //text and button styles here
     inputDecorationTheme: InputDecorationTheme(
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+      
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: AppTheme.border),
+          borderRadius: BorderRadius.circular(20),
+
+        ),
+
+        focusedBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: AppTheme.button, width: 2),
+          borderRadius: BorderRadius.circular(20),
+        ),
     ),
+
+
 
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(

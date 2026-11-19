@@ -21,6 +21,7 @@ class Apptextfield extends StatelessWidget {
         labelText: label,
         prefixIcon: Icon(icon),
       ),
+      style: TextStyle(),
     );
   }
 }

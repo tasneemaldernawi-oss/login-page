@@ -9,7 +9,6 @@ class Signup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppTheme.background,
       appBar: AppBar(
         backgroundColor: AppTheme.background,
          
@@ -20,22 +19,7 @@ class Signup extends StatelessWidget {
           child: Padding(
             
             padding: const EdgeInsets.all(25.0),
-            child: Container(
-              decoration: BoxDecoration(
-                color: AppTheme.background,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: AppTheme.background,
-                  width: 1,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.withValues(alpha: 0.5),
-                    spreadRadius: 5,
-                    blurRadius: 7,
-                  ),
-                ],
-              ),
+           
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
@@ -56,7 +40,7 @@ class Signup extends StatelessWidget {
                   const Text(
                     'Please sign up to continue',
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 16, color: Colors.grey),
+                    style: TextStyle(fontSize: 16, color: AppTheme.textSecondary),
                   ),
                   const SizedBox(height: 32),
                   Padding(
@@ -114,8 +98,8 @@ class Signup extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
+      );
+    
       
   }
 }
