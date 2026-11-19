@@ -1,0 +1,45 @@
+{
+    "splash": {
+      "subtitle": "Hand-poured candles"
+    },
+    "onboarding": {
+      "title1": "Light up every room",
+      "body1": "Discover small-batch candles made to bring warmth to every corner of your home.",
+      "title2": "Find your scent",
+      "body2": "Browse by mood, from warm amber and oud to fresh linen and citrus.",
+      "title3": "Delivered to your door",
+      "body3": "Order in a few taps and follow your candles all the way to your doorstep.",
+      "skip": "Skip",
+      "start": "Start"
+    },
+    "login": {
+      "title": "Welcome Back",
+      "subtitle": "Please sign in to continue",
+      "email": "Email",
+      "password": "Password",
+      "forgot": "Forgot Password?",
+      "button": "Login",
+      "no_account": "Don't have an account?",
+      "sign_up": "Sign up"
+    },
+    "signup": {
+      "title": "Create Account",
+      "subtitle": "Please sign up to continue",
+      "full_name": "Full Name",
+      "email": "Email",
+      "password": "Password",
+      "confirm_password": "Confirm Password",
+      "button": "Create Account",
+      "have_account": "Already have an account?",
+      "login": "Login"
+    },
+    "home": {
+      "title": "Home"
+    },
+    "settings": {
+      "title": "Settings",
+      "dark_mode": "Dark mode",
+      "language": "Language"
+    }
+  }
+  

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:statless/pages/sign_up.dart';
 import 'package:statless/widgets/app_text_field.dart';
 import 'package:statless/widgets/app_button.dart';
@@ -26,26 +27,26 @@ class Login extends StatelessWidget {
                     fit: BoxFit.cover,
                   ),
                   const SizedBox(height: 24),
-                  const Text(
-                    'Welcome Back',
+                  Text(
+                    context.tr('login.title'),
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                    style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    'Please sign in to continue',
+                  Text(
+                    context.tr('login.subtitle'),
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 16, color:AppTheme.textSecondary),
+                    style: const TextStyle(fontSize: 16, color:AppTheme.textSecondary),
                   ),
                   const SizedBox(height: 32),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                    child: const Apptextfield(label: 'Email', icon: Icons.email),
+                    child: Apptextfield(label: context.tr('login.email'), icon: Icons.email),
                   ),
                   const SizedBox(height: 10),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                    child: const Apptextfield(label: 'Password', icon: Icons.lock, isPassword: true),
+                    child: Apptextfield(label: context.tr('login.password'), icon: Icons.lock, isPassword: true),
                   ),
                   const SizedBox(height: 24),
                   
@@ -55,7 +56,7 @@ class Login extends StatelessWidget {
                       alignment: Alignment.centerRight,
                       child: TextButton(
                      
-                      child: Text('Forgot Password?'),
+                      child: Text(context.tr('login.forgot')),
                       onPressed: (){
                         // Handle forgot password logic here
                       },
@@ -69,7 +70,7 @@ class Login extends StatelessWidget {
                     child: Container(
                       width: double.maxFinite,
                       child: AppButton(  
-                        text: 'Login',
+                        text: context.tr('login.button'),
                         onPressed: () {
                          Navigator.pushNamed(context, '/home');    
                         },
@@ -80,9 +81,9 @@ class Login extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text("Don't have an account?"),
-                      TextButton( 
-                        child: Text('Sign up'),
+                      Text(context.tr('login.no_account')),
+                      TextButton(
+                        child: Text(context.tr('login.sign_up')),
                         onPressed: (){
                         Navigator.push(context, MaterialPageRoute(builder: (context)=> const Signup()));
                       }),

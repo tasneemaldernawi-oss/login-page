@@ -1,4 +1,5 @@
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import 'package:flutter/material.dart';
 import 'package:statless/pages/onboarding_page.dart';
@@ -60,9 +61,9 @@ class _SplashPageState extends State<SplashPage> {
             .fadeIn(delay: 500.ms, duration: 600.ms)
             .slideY(begin: 0.5),
 
-            const Text(
-              'Hand-poured candles',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.normal),
+            Text(
+              context.tr('splash.subtitle'),
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.normal),
             )
             .animate()
             .fadeIn(delay: 800.ms, duration: 600.ms)

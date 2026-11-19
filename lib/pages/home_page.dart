@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:statless/widgets/product_card.dart';
 import 'package:statless/data/products.dart';
 import 'package:statless/pages/product_details.dart';
@@ -14,7 +15,7 @@ class HomePage extends StatelessWidget{
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Home'),
+        title: Text(context.tr('home.title')),
         actions: [
           IconButton(
             icon: const Icon(Icons.settings),
