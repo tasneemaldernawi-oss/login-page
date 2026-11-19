@@ -100,10 +100,6 @@ class Signup extends StatelessWidget {
                       const Text('Already have an account?'),
                       //back to the login page
                       TextButton(
-                        style: TextButton.styleFrom(
-                          foregroundColor: const Color.fromARGB(255, 125, 126, 87),
-                          textStyle: const TextStyle(fontWeight: FontWeight.bold),
-                        ),
                         child: Text('Login'),
                         onPressed: (){
                         Navigator.pop(context);

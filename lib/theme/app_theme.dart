@@ -32,7 +32,13 @@ ThemeData buildTheme(Brightness brightness){
         textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
-    )
+    ),
+
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: AppTheme.button,
+      ),
+    ),
 
   );
 }

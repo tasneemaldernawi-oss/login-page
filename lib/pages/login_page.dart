@@ -95,13 +95,11 @@ class Login extends StatelessWidget {
                     //to prevent the button from touching the edges of the container
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
                     child: Container(
-                      
                       width: double.maxFinite,
                       child: AppButton(  
                         text: 'Login',
                         onPressed: () {
-                         //
-                                  
+                         //        
                         },
                       ),
                     ),
@@ -112,12 +110,7 @@ class Login extends StatelessWidget {
                     children: [
                       const Text("Don't have an account?"),
                       TextButton( 
-                        style: TextButton.styleFrom(
-                          foregroundColor: const Color.fromARGB(255, 123, 127, 52),
-                          textStyle: TextStyle(fontWeight: FontWeight.normal) 
-                        ),
                         child: Text('Sign up'),
-                      
                         onPressed: (){
                         Navigator.push(context, MaterialPageRoute(builder: (context)=> const Signup()));
                       }),

@@ -9,6 +9,7 @@ void _goHome(BuildContext context){
   Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const Login()),
   );
 }
+
 PageViewModel pageViewModel(String title, String body, String imagePath) {
   return PageViewModel(
     title: title,
