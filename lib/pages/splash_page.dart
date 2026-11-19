@@ -1,6 +1,5 @@
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:easy_localization/easy_localization.dart';
-
 import 'package:flutter/material.dart';
 import 'package:statless/pages/onboarding_page.dart';
 
@@ -39,12 +38,10 @@ class _SplashPageState extends State<SplashPage> {
   @override 
   Widget build(BuildContext context){
     return Scaffold(
-      backgroundColor: Colors.white,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-          
             Image.asset('assets/images/fa_logo_sage_green_transparent.png', width: 150,)
             .animate().fadeIn(duration: 800.ms)
             .scale(

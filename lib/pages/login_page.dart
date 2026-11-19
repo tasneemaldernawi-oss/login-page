@@ -30,13 +30,13 @@ class Login extends StatelessWidget {
                   Text(
                     context.tr('login.title'),
                     textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     context.tr('login.subtitle'),
                     textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 16, color:AppTheme.textSecondary),
+                    style: TextStyle(fontSize: 16, color:Theme.of(context).colorScheme.onSurfaceVariant),
                   ),
                   const SizedBox(height: 32),
                   Padding(

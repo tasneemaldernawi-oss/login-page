@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:introduction_screen/introduction_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:statless/pages/login_page.dart';
-import 'package:statless/theme/app_theme.dart';
+
 
  
 
@@ -11,45 +11,52 @@ void _goHome(BuildContext context){
   );
 }
 
-PageViewModel pageViewModel(String title, String body, String imagePath) {
+PageViewModel pageViewModel(BuildContext context, String title, String body, String imagePath) {
   return PageViewModel(
     title: title,
     body: body,
     image: Center(
       child: Image.asset(imagePath, width: 350),
     ),
-    decoration: const PageDecoration(
-      titleTextStyle: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-      bodyTextStyle: TextStyle(fontSize: 16),
-      pageColor: AppTheme.background,
-      imagePadding: EdgeInsets.all(24),
+    decoration: PageDecoration(
+      titleTextStyle: TextStyle(
+        fontSize: 24,
+        fontWeight: FontWeight.bold,
+        color: Theme.of(context).colorScheme.onSurface,
+      ),
+      bodyTextStyle: TextStyle(
+        fontSize: 16,
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
+      ),
+      imagePadding: const EdgeInsets.all(24),
     ),
   );
 }
 class OnboardingPage extends StatelessWidget {
   const OnboardingPage({super.key});
- 
 
   @override
   Widget build(BuildContext context) {
 
-    return IntroductionScreen(
-      globalBackgroundColor: AppTheme.background, // to change the backgroung of the whole screen
+    return Scaffold(
+      body: IntroductionScreen(
+      globalBackgroundColor: Theme.of(context).scaffoldBackgroundColor,
       pages: [
-        pageViewModel(context.tr('onboarding.title1'), context.tr('onboarding.body1'), 'assets/images/onboarding_1.png'),
-        pageViewModel(context.tr('onboarding.title2'), context.tr('onboarding.body2'), 'assets/images/onboarding_2.png'),
-        pageViewModel(context.tr('onboarding.title3'), context.tr('onboarding.body3'), 'assets/images/onboarding_3.png'),
+        pageViewModel(context, context.tr('onboarding.title1'), context.tr('onboarding.body1'), 'assets/images/onboarding_1.png'),
+        pageViewModel(context, context.tr('onboarding.title2'), context.tr('onboarding.body2'), 'assets/images/onboarding_2.png'),
+        pageViewModel(context, context.tr('onboarding.title3'), context.tr('onboarding.body3'), 'assets/images/onboarding_3.png'),
       ],
       showSkipButton: true,
-      skip: Text(context.tr('onboarding.skip'), style: TextStyle(color:AppTheme.textSecondary)),
-      next: Icon(Icons.arrow_forward, color: AppTheme.textSecondary),
-      done: Text(context.tr('onboarding.start'), style: TextStyle(color:AppTheme.textSecondary, fontWeight: FontWeight.bold)),
+      skip: Text(context.tr('onboarding.skip'), style: TextStyle(color:Theme.of(context).colorScheme.onSurfaceVariant)),
+      next: Icon(Icons.arrow_forward, color: Theme.of(context).colorScheme.onSurfaceVariant),
+      done: Text(context.tr('onboarding.start'), style: TextStyle(color:Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.bold)),
       onSkip: () => _goHome(context),
       onDone: () => _goHome(context),
-      dotsDecorator: DotsDecorator(activeColor: AppTheme.textSecondary),  //to change the bottom bar color
-   // dotsContainerDecorator: const BoxDecoration(
-   //   color: Color(0xFFF5F1E8),
-   //   ),
+      dotsDecorator: DotsDecorator(activeColor: Theme.of(context).colorScheme.onSurfaceVariant),  //to change the bottom bar color
+  
+    ),
+
     );
+
   }
 }

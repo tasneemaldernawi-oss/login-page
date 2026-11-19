@@ -10,10 +10,7 @@ class Signup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: AppTheme.background,
-         
-      ),
+      appBar: AppBar(),
       body: SafeArea(
         child: SingleChildScrollView(
           
@@ -41,7 +38,7 @@ class Signup extends StatelessWidget {
                   Text(
                     context.tr('signup.subtitle'),
                     textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 16, color: AppTheme.textSecondary),
+                    style: TextStyle(fontSize: 16, color: Theme.of(context).colorScheme.onSurfaceVariant),
                   ),
                   const SizedBox(height: 32),
                   Padding(
@@ -72,7 +69,7 @@ class Signup extends StatelessWidget {
                       child: AppButton(
                         text: context.tr('signup.button'),
                         onPressed: () {
-                          //
+                          Navigator.pushNamed(context, '/home'); 
                         },
                       
                       ),
