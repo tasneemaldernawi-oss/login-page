@@ -20,7 +20,7 @@ ThemeData buildTheme(Brightness brightness){
 
   return ThemeData(
     colorScheme: colorScheme,
-    scaffoldBackgroundColor: AppTheme.background,
+    scaffoldBackgroundColor: brightness == Brightness.light ? AppTheme.background : null,
     //text and button styles here
     inputDecorationTheme: InputDecorationTheme(
       

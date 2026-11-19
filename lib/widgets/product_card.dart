@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:statless/theme/app_theme.dart';
-
-
 
 class ProductCard extends StatelessWidget{
 
@@ -42,7 +39,6 @@ class ProductCard extends StatelessWidget{
                 title,
                 style: TextStyle(
                   fontSize: 14,
-                  color: AppTheme.textPrimary,
                 ),
                 ),
             
@@ -54,7 +50,6 @@ class ProductCard extends StatelessWidget{
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: AppTheme.textPrimary
                 ),
               ),
               
@@ -66,7 +61,6 @@ class ProductCard extends StatelessWidget{
                 description,
                 style: TextStyle(
                   fontSize: 10,
-                  color: AppTheme.textSecondary
                 ),
                 
                 ),

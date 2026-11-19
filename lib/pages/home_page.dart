@@ -2,16 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:statless/widgets/product_card.dart';
 import 'package:statless/data/products.dart';
 import 'package:statless/pages/product_details.dart';
+import 'package:statless/pages/settings_page.dart';
 
 
 class HomePage extends StatelessWidget{
-  HomePage({super.key});
+  HomePage({super.key, required this.onThemeChanged});
+
+  final ValueChanged<bool> onThemeChanged;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Home'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.settings),
+            onPressed: (){
+              Navigator.push(context, MaterialPageRoute(builder: (context) => SettingsPage(onThemeChanged: onThemeChanged),),);
+            },
+            )
+        ],
       ),
       body: GridView.builder(
         padding: const EdgeInsets.all(8),

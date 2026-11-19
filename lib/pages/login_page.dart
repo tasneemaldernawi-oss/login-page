@@ -71,7 +71,7 @@ class Login extends StatelessWidget {
                       child: AppButton(  
                         text: 'Login',
                         onPressed: () {
-                         //        
+                         Navigator.pushNamed(context, '/home');    
                         },
                       ),
                     ),
