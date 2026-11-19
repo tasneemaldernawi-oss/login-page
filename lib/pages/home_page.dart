@@ -7,7 +7,7 @@ import 'package:statless/pages/settings_page.dart';
 
 
 class HomePage extends StatelessWidget{
-  HomePage({super.key, required this.onThemeChanged});
+  const HomePage({super.key, required this.onThemeChanged});
 
   final ValueChanged<bool> onThemeChanged;
 

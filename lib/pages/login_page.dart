@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:statless/pages/sign_up.dart';
 import 'package:statless/widgets/app_text_field.dart';
 import 'package:statless/widgets/app_button.dart';
-import 'package:statless/theme/app_theme.dart';
+
 
 
 class Login extends StatelessWidget {
@@ -53,7 +53,7 @@ class Login extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
                     child: Align(
-                      alignment: Alignment.centerRight,
+                      alignment: AlignmentDirectional.centerEnd,
                       child: TextButton(
                      
                       child: Text(context.tr('login.forgot')),
@@ -67,7 +67,7 @@ class Login extends StatelessWidget {
                   Padding(
                     //to prevent the button from touching the edges of the container
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                    child: Container(
+                    child: SizedBox(
                       width: double.maxFinite,
                       child: AppButton(  
                         text: context.tr('login.button'),

@@ -12,19 +12,11 @@ class SplashPage extends StatefulWidget{
 }
 
 class _SplashPageState extends State<SplashPage> {
-  bool _isBig = false;
+ 
   
   @override
   void initState(){
     super.initState();
-
-    //starting the animation
-    Future.delayed(const Duration(milliseconds: 300), () {
-      setState(() {
-        _isBig = true;
-      });
-    });
-
 
     //after 3 seconds go to the onboarding page
     Future.delayed(const Duration(seconds: 3), () {

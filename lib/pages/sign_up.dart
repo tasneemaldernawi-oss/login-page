@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:statless/widgets/app_text_field.dart';
 import 'package:statless/widgets/app_button.dart';
-import 'package:statless/theme/app_theme.dart';
+
 
 class Signup extends StatelessWidget {
   const Signup({super.key});
@@ -64,7 +64,7 @@ class Signup extends StatelessWidget {
                   //to make the button have the full width
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                    child: Container(
+                    child: SizedBox(
                       width: double.infinity,
                       child: AppButton(
                         text: context.tr('signup.button'),

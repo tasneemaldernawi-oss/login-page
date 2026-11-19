@@ -20,7 +20,7 @@ class ProductDetailsPage extends StatelessWidget {
               children: [
                 Text(product.title, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
-                Text('${product.price} ', style: const TextStyle(fontSize: 18)),
+                Text('\$${product.price}',style: const TextStyle(fontSize: 18)),
                 const SizedBox(height: 16),
                 Text(product.description),
               ],
