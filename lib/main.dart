@@ -12,6 +12,7 @@ import 'package:statless/pages/auth_gate.dart';
 import 'package:provider/provider.dart';
 import 'package:statless/providers/theme_provider.dart';
 import 'package:statless/providers/user_provider.dart';
+import 'package:statless/providers/language_provider.dart';
 
 
 
@@ -31,6 +32,7 @@ Future<void> main() async {
       providers: [
         ChangeNotifierProvider(create: (context) => ThemeProvider()),
         ChangeNotifierProvider(create: (context) => UserProvider()),
+        ChangeNotifierProvider(create: (context) => LanguageProvider(const Locale('en'))),
       ],
       child: const MyApp(),
     ),
