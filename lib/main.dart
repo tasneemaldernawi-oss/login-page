@@ -13,6 +13,7 @@ import 'package:provider/provider.dart';
 import 'package:statless/providers/theme_provider.dart';
 import 'package:statless/providers/user_provider.dart';
 import 'package:statless/providers/language_provider.dart';
+import 'package:statless/providers/products_provider.dart';
 
 
 
@@ -32,7 +33,8 @@ Future<void> main() async {
       providers: [
         ChangeNotifierProvider(create: (context) => ThemeProvider()),
         ChangeNotifierProvider(create: (context) => UserProvider()),
-        ChangeNotifierProvider(create: (context) => LanguageProvider(const Locale('en'))),
+        ChangeNotifierProvider(create: (context) => LanguageProvider(context.locale)),
+        ChangeNotifierProvider(create: (context) => ProductsProvider()),
       ],
       child: const MyApp(),
     ),
