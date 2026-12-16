@@ -7,9 +7,9 @@ import 'package:statless/pages/settings_page.dart';
 
 
 class HomePage extends StatelessWidget{
-  const HomePage({super.key, required this.onThemeChanged});
+  const HomePage({super.key});
 
-  final ValueChanged<bool> onThemeChanged;
+  
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +20,7 @@ class HomePage extends StatelessWidget{
           IconButton(
             icon: const Icon(Icons.settings),
             onPressed: (){
-              Navigator.push(context, MaterialPageRoute(builder: (context) => SettingsPage(onThemeChanged: onThemeChanged),),);
+              Navigator.push(context, MaterialPageRoute(builder: (context) => const SettingsPage(),),);
             },
             )
         ],

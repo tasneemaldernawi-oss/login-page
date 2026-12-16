@@ -5,9 +5,9 @@ import 'package:statless/pages/login_page.dart';
 
 
 class AuthGate extends StatelessWidget {
-  const AuthGate({super.key, required this.onThemeChanged});
+  const AuthGate({super.key});
 
-  final void Function(bool) onThemeChanged;
+
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +16,7 @@ class AuthGate extends StatelessWidget {
       initialData: FirebaseAuth.instance.currentUser,
       builder: (context, snapshot) {
         if(snapshot.hasData) {
-          return HomePage(onThemeChanged: onThemeChanged);
+          return const HomePage();
         }
           return const Login();
         
