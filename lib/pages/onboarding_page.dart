@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:introduction_screen/introduction_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:statless/pages/login_page.dart';
 
 
- 
+void _goToLogin(BuildContext context){
+  Navigator.pushReplacementNamed(context, '/auth');
 
-void _goHome(BuildContext context){
-  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const Login()),
-  );
 }
 
 PageViewModel pageViewModel(BuildContext context, String title, String body, String imagePath) {
@@ -50,8 +47,8 @@ class OnboardingPage extends StatelessWidget {
       skip: Text(context.tr('onboarding.skip'), style: TextStyle(color:Theme.of(context).colorScheme.onSurfaceVariant)),
       next: Icon(Icons.arrow_forward, color: Theme.of(context).colorScheme.onSurfaceVariant),
       done: Text(context.tr('onboarding.start'), style: TextStyle(color:Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.bold)),
-      onSkip: () => _goHome(context),
-      onDone: () => _goHome(context),
+      onSkip: () => _goToLogin(context),
+      onDone: () => _goToLogin(context),
       dotsDecorator: DotsDecorator(activeColor: Theme.of(context).colorScheme.onSurfaceVariant),  //to change the bottom bar color
   
     ),

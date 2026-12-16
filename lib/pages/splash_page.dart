@@ -4,17 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:statless/pages/onboarding_page.dart';
 
 class SplashPage extends StatefulWidget{
-  
   const SplashPage({super.key});
-
   @override
   State<SplashPage> createState() => _SplashPageState();
 }
 
 class _SplashPageState extends State<SplashPage> {
- 
-  
   @override
+  //runs once 
   void initState(){
     super.initState();
 

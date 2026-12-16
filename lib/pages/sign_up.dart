@@ -1,11 +1,41 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:statless/widgets/app_text_field.dart';
 import 'package:statless/widgets/app_button.dart';
+import 'package:statless/services/auth_service.dart';
 
 
-class Signup extends StatelessWidget {
+class Signup extends StatefulWidget {
   const Signup({super.key});
+
+  @override
+  State<Signup> createState() => _SignupState();
+}
+
+class _SignupState extends State<Signup> {
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+
+  Future<void> createAccount() async {
+    try {
+      await AuthService().signUp(
+        emailController.text.trim(), 
+        passwordController.text,
+      );
+      if (!mounted) return;
+      Navigator.pop(context);
+    } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
+      // Handle sign-up error
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(e.message ?? 'Sign up failed')),
+      );
+    }
+    
+      
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -48,12 +78,12 @@ class Signup extends StatelessWidget {
                   const SizedBox(height: 16),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                    child: Apptextfield(label: context.tr('signup.email'), icon: Icons.email),
+                    child: Apptextfield(label: context.tr('signup.email'), icon: Icons.email, controller: emailController),
                   ),
                   const SizedBox(height: 16),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                    child: Apptextfield(label: context.tr('signup.password'), icon: Icons.lock, isPassword: true),
+                    child: Apptextfield(label: context.tr('signup.password'), icon: Icons.lock, isPassword: true, controller: passwordController),
                   ),
                   const SizedBox(height: 16),
                   Padding(
@@ -68,9 +98,7 @@ class Signup extends StatelessWidget {
                       width: double.infinity,
                       child: AppButton(
                         text: context.tr('signup.button'),
-                        onPressed: () {
-                          Navigator.pushNamed(context, '/home'); 
-                        },
+                        onPressed: createAccount,
                       
                       ),
                     ),

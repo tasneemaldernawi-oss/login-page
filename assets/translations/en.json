@@ -39,7 +39,8 @@
     "settings": {
       "title": "Settings",
       "dark_mode": "Dark mode",
-      "language": "Language"
+      "language": "Language",
+      "logout": "Logout"
     }
   }
   

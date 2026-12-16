@@ -19,6 +19,7 @@ class ProductCard extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return Card(
+      // tells the card to cut off anything outside its rounded shape
       clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

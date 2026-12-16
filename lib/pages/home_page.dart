@@ -29,7 +29,6 @@ class HomePage extends StatelessWidget{
         padding: const EdgeInsets.all(8),
 
         //number of items to build
-
         itemCount: products.length,
 
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -40,6 +39,7 @@ class HomePage extends StatelessWidget{
           
         ),
 
+        //flutter calls for each card / index is the card number
         itemBuilder: (context, index){
           final product = products[index];
 

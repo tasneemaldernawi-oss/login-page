@@ -39,7 +39,8 @@
     "settings": {
       "title": "الإعدادات",
       "dark_mode": "الوضع الداكن",
-      "language": "اللغة"
+      "language": "اللغة",
+      "logout": "تسجيل الخروج"
     }
   }
   
