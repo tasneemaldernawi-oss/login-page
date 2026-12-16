@@ -34,7 +34,7 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (context) => ThemeProvider()),
         ChangeNotifierProvider(create: (context) => UserProvider()),
         ChangeNotifierProvider(create: (context) => LanguageProvider(context.locale)),
-        ChangeNotifierProvider(create: (context) => ProductsProvider()),
+        ChangeNotifierProvider(create: (context) => ProductsProvider()..loadProducts()),
       ],
       child: const MyApp(),
     ),
