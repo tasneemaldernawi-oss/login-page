@@ -11,6 +11,7 @@ import 'firebase_options.dart';
 import 'package:statless/pages/auth_gate.dart';
 import 'package:provider/provider.dart';
 import 'package:statless/providers/theme_provider.dart';
+import 'package:statless/providers/user_provider.dart';
 
 
 
@@ -29,6 +30,7 @@ Future<void> main() async {
     child: MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (context) => ThemeProvider()),
+        ChangeNotifierProvider(create: (context) => UserProvider()),
       ],
       child: const MyApp(),
     ),
