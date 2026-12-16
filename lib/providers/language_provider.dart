@@ -5,7 +5,7 @@ class LanguageProvider extends ChangeNotifier {
 
   Locale _locale;
   bool get isArabic => _locale.languageCode == 'ar';
-  
+
   void changeLanguage(Locale newLocale) {
     _locale = newLocale;
     notifyListeners();

@@ -40,7 +40,7 @@ class HomePage extends StatelessWidget {
           //2. error
           if (provider.error != null) {
             return ErrorView(
-              message: provider.error!,
+              message: context.tr(provider.error!),
               onRetry: provider.loadProducts,
             );
           }
@@ -48,7 +48,7 @@ class HomePage extends StatelessWidget {
           //3. empty
           if (products.isEmpty) {
             return EmptyView(
-              message: 'No products found',
+              message: context.tr('home.empty'),
               onRetry: provider.loadProducts,
             );
           }
@@ -75,11 +75,13 @@ class HomePage extends StatelessWidget {
 
                 return GestureDetector(
                   onTap: () {
+                    //start the download, then open the page
+                    context.read<ProductsProvider>().loadProduct(product.id);
                     Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (context) =>
-                            ProductDetailsPage(product: product),
+                            ProductDetailsPage(productId: product.id),
                       ),
                     );
                   },

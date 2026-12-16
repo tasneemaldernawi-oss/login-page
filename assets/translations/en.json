@@ -34,7 +34,30 @@
       "login": "Login"
     },
     "home": {
-      "title": "Home"
+      "title": "Home",
+      "empty": "No products found"
+    },
+    "auth": {
+      "empty_fields": "Please fill in all the fields.",
+      "passwords_different": "The two passwords are different.",
+      "wrong_credentials": "Wrong email or password.",
+      "email_in_use": "This email is already used. Try logging in.",
+      "weak_password": "The password is too short. Use 6 characters or more.",
+      "invalid_email": "This email address is not valid.",
+      "too_many_requests": "Too many tries. Please wait and try again.",
+      "enter_email": "Write your email first.",
+      "reset_sent": "If this email has an account, we sent it a reset link."
+    },
+    "errors": {
+      "no_internet": "No internet connection. Check your Wi-Fi or data.",
+      "timeout": "The server is too slow. Please try again.",
+      "server": "Could not get the data from the server. Please try again.",
+      "unknown": "Something went wrong. Please try again.",
+      "try_again": "Try again",
+      "reload": "Reload"
+    },
+    "details": {
+      "title": "Product details"
     },
     "settings": {
       "title": "Settings",

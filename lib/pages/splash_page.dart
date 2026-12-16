@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:statless/pages/onboarding_page.dart';
 
-class SplashPage extends StatefulWidget{
+class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
   @override
   State<SplashPage> createState() => _SplashPageState();
@@ -11,55 +11,58 @@ class SplashPage extends StatefulWidget{
 
 class _SplashPageState extends State<SplashPage> {
   @override
-  //runs once 
-  void initState(){
+  //runs once
+  void initState() {
     super.initState();
 
     //after 3 seconds go to the onboarding page
     Future.delayed(const Duration(seconds: 3), () {
-      if(mounted){
-        Navigator.pushReplacement(context, MaterialPageRoute(builder: ((context) => const OnboardingPage())));
+      if (mounted) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: ((context) => const OnboardingPage())),
+        );
       }
-    }
-    );
-
+    });
   }
-  @override 
-  Widget build(BuildContext context){
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset('assets/images/fa_logo_sage_green_transparent.png', width: 150,)
-            .animate().fadeIn(duration: 800.ms)
-            .scale(
-              begin: Offset(0.5, 0.5),
-              curve: Curves.easeOutBack,
-            ),
+            Image.asset(
+                  'assets/images/fa_logo_sage_green_transparent.png',
+                  width: 150,
+                )
+                .animate()
+                .fadeIn(duration: 800.ms)
+                .scale(begin: Offset(0.5, 0.5), curve: Curves.easeOutBack),
 
             const SizedBox(height: 20),
             const Text(
-              'Fa Store',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-            )
-            .animate()
-            .fadeIn(delay: 500.ms, duration: 600.ms)
-            .slideY(begin: 0.5),
+                  'Fa Store',
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                )
+                .animate()
+                .fadeIn(delay: 500.ms, duration: 600.ms)
+                .slideY(begin: 0.5),
 
             Text(
-              context.tr('splash.subtitle'),
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.normal),
-            )
-            .animate()
-            .fadeIn(delay: 800.ms, duration: 600.ms)
-            .slideY(begin: 0.5)
-
-
+                  context.tr('splash.subtitle'),
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.normal,
+                  ),
+                )
+                .animate()
+                .fadeIn(delay: 800.ms, duration: 600.ms)
+                .slideY(begin: 0.5),
           ],
         ),
       ),
     );
- 
   }
 }

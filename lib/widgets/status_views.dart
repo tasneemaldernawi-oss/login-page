@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:statless/widgets/app_button.dart';
 
 //shown when the download fails
@@ -18,7 +19,7 @@ class ErrorView extends StatelessWidget {
           children: [
             Text(message, textAlign: TextAlign.center),
             const SizedBox(height: 16),
-            AppButton(text: 'Try again', onPressed: onRetry),
+            AppButton(text: context.tr('errors.try_again'), onPressed: onRetry),
           ],
         ),
       ),
@@ -41,7 +42,7 @@ class EmptyView extends StatelessWidget {
         children: [
           Text(message, textAlign: TextAlign.center),
           const SizedBox(height: 16),
-          AppButton(text: 'Reload', onPressed: onRetry),
+          AppButton(text: context.tr('errors.reload'), onPressed: onRetry),
         ],
       ),
     );
