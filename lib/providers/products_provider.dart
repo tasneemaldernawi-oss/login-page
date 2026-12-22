@@ -3,20 +3,18 @@ import 'package:statless/models/product.dart';
 import 'package:statless/services/product_api.dart';
 
 class ProductsProvider extends ChangeNotifier {
-  //the list, for the home page
+  //for the home page
   List<Product> _products = [];
   bool _isLoading = false;
   String? _error;
 
-  List<Product> get products => List.unmodifiable(_products);
-  bool get isLoading => _isLoading;
-  String? get error => _error;
-
-  //the tapped product, for the details page
-  int? _selectedId;
+  //for the details page
   Product? _selectedProduct;
   String? _detailsError;
 
+  List<Product> get products => _products;
+  bool get isLoading => _isLoading;
+  String? get error => _error;
   Product? get selectedProduct => _selectedProduct;
   String? get detailsError => _detailsError;
 
@@ -38,26 +36,18 @@ class ProductsProvider extends ChangeNotifier {
   }
 
   Future<void> loadProduct(int id) async {
-    _selectedId = id;
-    _selectedProduct = null; //forget the last product
+    _selectedProduct = null;
     _detailsError = null;
     notifyListeners(); //show the spinner
 
-    Product? product;
-    String? error;
     try {
-      product = await ProductApi.fetchProduct(id);
+      _selectedProduct = await ProductApi.fetchProduct(id);
     } on ApiException catch (e) {
-      error = e.message;
+      _detailsError = e.message;
     } catch (e) {
-      error = 'errors.unknown';
+      _detailsError = 'errors.unknown';
     }
 
-    //the user opened another product while we waited, so ignore this answer
-    if (id != _selectedId) return;
-
-    _selectedProduct = product;
-    _detailsError = error;
     notifyListeners(); //show the product or the error
   }
 }

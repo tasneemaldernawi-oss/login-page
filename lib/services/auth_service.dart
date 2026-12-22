@@ -9,6 +9,7 @@ class AuthService {
       email: email,
       password: password,
     );
+    //saves the user's name in the firebase user object
     await result.user?.updateDisplayName(name);
   }
 
@@ -25,6 +26,13 @@ class AuthService {
   //logout
   Future<void> signOut() async {
     await auth.signOut();
+  }
+
+  //logiin with google web
+
+  Future<void> signInWithGoogle() async {
+    //tells firebase wa want to talk with google
+    await auth.signInWithPopup(GoogleAuthProvider());
   }
 
   //turns a firebase error code into a key from our translation files

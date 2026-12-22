@@ -14,6 +14,7 @@ class Product {
   final String thumbnail;
 
   //turns one JSON map from the API into a Product
+  //factory constructor because it returns a new Product object
   factory Product.fromJson(Map<String, dynamic> json) {
     return Product(
       id: json['id'] as int,

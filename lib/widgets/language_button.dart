@@ -13,7 +13,9 @@ class LanguageButton extends StatelessWidget {
     return TextButton.icon(
       onPressed: () {
         final newLocale = isArabic ? const Locale('en') : const Locale('ar');
+        //remembers the language in the provider
         context.read<LanguageProvider>().changeLanguage(newLocale);
+        //changes the language
         context.setLocale(newLocale);
       },
       icon: const Icon(Icons.language),

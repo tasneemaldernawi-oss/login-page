@@ -7,9 +7,7 @@ import 'package:statless/theme/app_theme.dart';
 import 'package:statless/pages/home_page.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_core/firebase_core.dart';
-
 import 'firebase_options.dart';
-
 import 'package:statless/pages/auth_gate.dart';
 import 'package:provider/provider.dart';
 import 'package:statless/providers/theme_provider.dart';
@@ -19,6 +17,7 @@ import 'package:statless/providers/products_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  //pause untill these two are ready, then show the app
   await EasyLocalization.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
@@ -29,14 +28,11 @@ Future<void> main() async {
       fallbackLocale: const Locale('en'),
       child: MultiProvider(
         providers: [
+          //create one shared instace of a class that every widget below can read
           ChangeNotifierProvider(create: (context) => ThemeProvider()),
           ChangeNotifierProvider(create: (context) => UserProvider()),
-          ChangeNotifierProvider(
-            create: (context) => LanguageProvider(context.locale),
-          ),
-          ChangeNotifierProvider(
-            create: (context) => ProductsProvider()..loadProducts(),
-          ),
+          ChangeNotifierProvider(create: (context) => LanguageProvider(context.locale)),
+          ChangeNotifierProvider(create: (context) => ProductsProvider()..loadProducts()),
         ],
         child: const MyApp(),
       ),

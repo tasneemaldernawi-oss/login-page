@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:http/http.dart' as http;
 import 'package:statless/models/product.dart';
 
@@ -21,7 +20,9 @@ class ProductApi {
   //all the products, for the home page
   static Future<List<Product>> fetchProducts() async {
     //the API sends a map, the list is inside "products"
+    //_get decodes the JSON txt with json decode
     final data = await _get(_url);
+    //list of maps, each map is a product
     final productsJson = data['products'] as List;
     return productsJson.map((item) => Product.fromJson(item)).toList();
   }
@@ -42,8 +43,8 @@ class ProductApi {
       if (response.statusCode != 200) {
         throw ApiException('errors.server');
       }
-
       return jsonDecode(response.body) as Map<String, dynamic>;
+      
     } on TimeoutException {
       throw ApiException('errors.timeout');
     } on SocketException {

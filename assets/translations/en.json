@@ -1,14 +1,14 @@
 {
     "splash": {
-      "subtitle": "Hand-poured candles"
+      "subtitle": "Everything you need"
     },
     "onboarding": {
-      "title1": "Light up every room",
-      "body1": "Discover small-batch candles made to bring warmth to every corner of your home.",
-      "title2": "Find your scent",
-      "body2": "Browse by mood, from warm amber and oud to fresh linen and citrus.",
+      "title1": "Welcome to Fa Store",
+      "body1": "Discover beauty, fragrances, furniture and more in one place.",
+      "title2": "Find what you love",
+      "body2": "Browse our products and tap any one to see its details.",
       "title3": "Delivered to your door",
-      "body3": "Order in a few taps and follow your candles all the way to your doorstep.",
+      "body3": "Shop from home and get your order at your doorstep.",
       "skip": "Skip",
       "start": "Start"
     },
@@ -19,8 +19,10 @@
       "password": "Password",
       "forgot": "Forgot Password?",
       "button": "Login",
+      "google": "Continue with Google",
       "no_account": "Don't have an account?",
       "sign_up": "Sign up"
+
     },
     "signup": {
       "title": "Create Account",
@@ -32,6 +34,7 @@
       "button": "Create Account",
       "have_account": "Already have an account?",
       "login": "Login"
+      
     },
     "home": {
       "title": "Home",

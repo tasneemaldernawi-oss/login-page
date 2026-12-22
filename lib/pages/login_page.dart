@@ -43,6 +43,15 @@ class _LoginState extends State<Login> {
     }
   }
 
+  Future<void> loginWithGoogle() async {
+    try {
+      await AuthService().signInWithGoogle();
+    } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
+      showAppMessage(context, AuthService.errorKey(e.code));
+    }
+  }
+
   Future<void> forgotPassword() async {
     final email = emailController.text.trim();
 
@@ -135,6 +144,12 @@ class _LoginState extends State<Login> {
                       onPressed: login,
                     ),
                   ),
+                ),
+                const SizedBox(height: 12),
+                OutlinedButton.icon(
+                  onPressed: loginWithGoogle,
+                  icon: Image.asset('assets/images/google_logo.png', height: 24),
+                  label: Text(context.tr('login.google')),
                 ),
 
                 Row(
